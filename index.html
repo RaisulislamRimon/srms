@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NIYD Student Result Management System — marks entry, grade cards, exam schedules and performance reports for students, instructors and administrators.">
+  <title>NIYD · Student Result Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav fixed-top" id="siteNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+        <span class="brand-text">NIYD<small>Result Portal</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roles">Portals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <a href="login.html?role=admin" class="btn btn-ghost d-none d-lg-inline-flex"><i class="bi bi-shield-lock me-1"></i> Admin</a>
+          <a href="login.html" class="btn btn-brand">Student Login <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="eyebrow"><span class="dot"></span> National Institute of Youth Development</span>
+          <h1>The smarter way to manage <span class="text-gradient">student results.</span></h1>
+          <p class="lead">NIYD's official result portal brings marks entry, grade cards, exam schedules and performance analytics together — for students, instructors and administrators.</p>
+          <div class="hero-actions">
+            <a href="login.html" class="btn btn-brand">Student Login <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="login.html?role=instructor" class="btn btn-ghost"><i class="bi bi-person-video3 me-1"></i> Instructor Login</a>
+          </div>
+          <div class="hero-trust">
+            <div class="avatar-stack">
+              <span class="avatar-initials">AS</span>
+              <span class="avatar-initials" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">NJ</span>
+              <span class="avatar-initials" style="background:linear-gradient(135deg,#d97706,#f59e0b)">FN</span>
+              <span class="avatar-initials" style="background:linear-gradient(135deg,#059669,#10b981)">SI</span>
+            </div>
+            <span>Trusted by <strong>1,200+</strong> students and <strong>60+</strong> faculty members</span>
+          </div>
+          <p class="mt-3 mb-0" style="font-size:.82rem">
+            <a href="login.html?role=admin" class="fw-semibold" style="color:var(--srms-primary)"><i class="bi bi-shield-lock me-1"></i>Administrator access</a>
+          </p>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-visual">
+            <div class="floating-card fc-1">
+              <span class="fc-icon" style="background:#ecfdf5;color:#059669"><i class="bi bi-check2-circle"></i></span>
+              <div>Marks published<small>4 subjects updated</small></div>
+            </div>
+            <div class="floating-card fc-2">
+              <span class="fc-icon" style="background:#eef2ff;color:#4f46e5"><i class="bi bi-bar-chart-line"></i></span>
+              <div>Class average<small>78.4% this semester</small></div>
+            </div>
+
+            <div class="result-mockup">
+              <div class="mockup-top">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="avatar-initials avatar-sm">AS</span>
+                  <div>
+                    <div class="fw-bold" style="font-size:.88rem;color:var(--srms-ink)">Aarav Sharma</div>
+                    <div style="font-size:.7rem;color:var(--srms-muted)">CSE · Semester 3</div>
+                  </div>
+                </div>
+                <span class="pill pill-success"><i class="bi bi-check-circle-fill"></i> Published</span>
+              </div>
+
+              <div class="mockup-gpa">
+                <div>
+                  <span class="mockup-label">Semester GPA</span>
+                  <div class="mockup-gpa-value">3.30 <span>/ 4.00</span></div>
+                  <div style="font-size:.68rem;color:#059669;font-weight:600"><i class="bi bi-arrow-up-right"></i> Top 25% of class</div>
+                </div>
+                <div class="gpa-ring" style="--p:83"><span>83%</span></div>
+              </div>
+
+              <div class="mockup-rows">
+                <div class="mockup-row"><span class="subject">Design &amp; Analysis of Algorithms</span><span class="grade-pill b">B+</span></div>
+                <div class="mockup-row"><span class="subject">Database Management Systems</span><span class="grade-pill a">A-</span></div>
+                <div class="mockup-row"><span class="subject">Operating Systems</span><span class="grade-pill b">B</span></div>
+                <div class="mockup-row"><span class="subject">Database Systems Lab</span><span class="grade-pill a">A-</span></div>
+              </div>
+
+              <div class="mockup-foot">
+                <span><i class="bi bi-calendar3 me-1"></i>Fall 2026</span>
+                <span>4 subjects · 11 credits</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-wrap">
+    <div class="container">
+      <div class="stats-band">
+        <div class="row g-0">
+          <div class="col-6 col-md-3">
+            <div class="stat-item">
+              <div class="stat-value">1,200+</div>
+              <div class="stat-label">Students enrolled</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-item">
+              <div class="stat-value">60+</div>
+              <div class="stat-label">Faculty members</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-item">
+              <div class="stat-value">24</div>
+              <div class="stat-label">Subjects offered</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-item">
+              <div class="stat-value">99.9%</div>
+              <div class="stat-label">Portal uptime</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Core features</span>
+        <h2 class="section-title">Everything the exam office needs</h2>
+        <p class="section-lead">One secure system for marks entry, grading, reporting and exam planning — built around the way NIYD works.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+            <h3>Role-based access</h3>
+            <p>Separate, permission-aware portals for administrators, instructors and students — everyone sees exactly what they should.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon violet"><i class="bi bi-sliders"></i></div>
+            <h3>Weighted assessments</h3>
+            <p>Combine exams, quizzes, assignments and lab work with configurable weightage, calculated automatically.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon cyan"><i class="bi bi-file-earmark-arrow-down"></i></div>
+            <h3>Reports &amp; exports</h3>
+            <p>Student, class and subject-wise reports with one-click CSV export and print-ready marksheets.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon emerald"><i class="bi bi-calendar2-week"></i></div>
+            <h3>Exam scheduling</h3>
+            <p>Publish timetables with dates, exam halls and invigilators that students can check instantly.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon amber"><i class="bi bi-bar-chart-line"></i></div>
+            <h3>Performance analytics</h3>
+            <p>Interactive charts for grade distribution, subject averages, pass rates and class rankings.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon rose"><i class="bi bi-clipboard-check"></i></div>
+            <h3>Flexible grading</h3>
+            <p>Letter grades, grade points and custom grade boundaries maintained centrally by the administrator.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role portals -->
+  <section class="section section-alt" id="roles">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Three portals</span>
+        <h2 class="section-title">One system, three experiences</h2>
+        <p class="section-lead">Purpose-built workspaces for every role on campus, sharing one source of academic truth.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="feature-card d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="feature-icon mb-0"><i class="bi bi-shield-lock"></i></div>
+              <span class="pill pill-muted">Administrator</span>
+            </div>
+            <h3 class="mt-3">Run the result cycle</h3>
+            <p class="mb-3">Full control over accounts, grading policy, reports and exam operations.</p>
+            <ul class="list-unstyled d-grid gap-2 mb-4" style="font-size:.85rem;color:#475569">
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Manage student &amp; instructor accounts</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Define grading scales and criteria</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Generate &amp; export result reports</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Manage exam schedules and halls</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Monitor overall performance data</li>
+            </ul>
+            <a href="login.html?role=admin" class="mt-auto fw-semibold" style="color:var(--srms-primary);font-size:.86rem">Open admin console <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature-card d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="feature-icon mb-0 violet"><i class="bi bi-person-video3"></i></div>
+              <span class="pill pill-info">Instructor</span>
+            </div>
+            <h3 class="mt-3">Teach, mark, guide</h3>
+            <p class="mb-3">Enter assessment marks and follow every student's progress in your classes.</p>
+            <ul class="list-unstyled d-grid gap-2 mb-4" style="font-size:.85rem;color:#475569">
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Enter marks for exams, quizzes &amp; assignments</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Weightage applied automatically</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>View class performance and rankings</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Generate individual student reports</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Share feedback with students</li>
+            </ul>
+            <a href="login.html?role=instructor" class="mt-auto fw-semibold" style="color:var(--srms-primary);font-size:.86rem">Open instructor portal <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature-card d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="feature-icon mb-0 emerald"><i class="bi bi-mortarboard"></i></div>
+              <span class="pill pill-success">Student</span>
+            </div>
+            <h3 class="mt-3">Track your progress</h3>
+            <p class="mb-3">Grades, attendance, marksheets and exam dates — all in one dashboard.</p>
+            <ul class="list-unstyled d-grid gap-2 mb-4" style="font-size:.85rem;color:#475569">
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>View grades, marks and attendance</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Download individual marksheets</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Access class-wise performance</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Check exam schedules and timetables</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:#10b981"></i>Read instructor feedback</li>
+            </ul>
+            <a href="login.html" class="mt-auto fw-semibold" style="color:var(--srms-primary);font-size:.86rem">Open student portal <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">How it works</span>
+        <h2 class="section-title">From marks to marksheet in three steps</h2>
+        <p class="section-lead">No paperwork, no queues at the exam office — the whole result cycle runs online.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="step-card" data-step="01">
+            <div class="step-num">1</div>
+            <h3>Sign in with your role</h3>
+            <p>Students use their student ID, instructors use their faculty ID, and administrators sign in to the console.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card" data-step="02">
+            <div class="step-num">2</div>
+            <h3>Enter or review marks</h3>
+            <p>Instructors record assessment scores; the system applies weightage, letter grades and grade points automatically.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card" data-step="03">
+            <div class="step-num">3</div>
+            <h3>Publish, analyse, export</h3>
+            <p>Administrators publish results, monitor performance dashboards and export reports for the exam committee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="cta-band">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h2>Your results are one login away.</h2>
+            <p class="mb-0 mt-2">Sign in to view grades, download your marksheet, or manage the entire result cycle for the institute.</p>
+          </div>
+          <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
+            <a href="login.html" class="btn btn-light-brand text-center">Student Login</a>
+            <a href="login.html?role=instructor" class="btn btn-outline-light-brand text-center">Instructor Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 mb-3" href="index.html">
+            <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            <span class="brand-text">NIYD<small>Result Portal</small></span>
+          </a>
+          <p>The official Student Result Management System of the National Institute of Youth Development — connecting students, faculty and the exam office.</p>
+          <div class="social-links mt-3">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" aria-label="Email"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Portal</h4>
+          <ul>
+            <li><a href="login.html">Student login</a></li>
+            <li><a href="login.html?role=instructor">Instructor login</a></li>
+            <li><a href="login.html?role=admin">Admin console</a></li>
+            <li><a href="index.html#roles">Role overview</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="index.html#features">Grading &amp; assessment</a></li>
+            <li><a href="index.html#features">Exam schedules</a></li>
+            <li><a href="index.html#features">Reports &amp; exports</a></li>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h4>Exam cell</h4>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="bi bi-geo-alt"></i><span>Savar, Dhaka 1344, Bangladesh</span></li>
+            <li><i class="bi bi-envelope"></i><a href="mailto:examcell@niyd.edu.bd">examcell@niyd.edu.bd</a></li>
+            <li><i class="bi bi-telephone"></i><a href="tel:+880277891200">+880 2-7789-1200</a></li>
+            <li><i class="bi bi-clock"></i><span>Sun–Thu, 9:00 AM – 5:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 National Institute of Youth Development. All rights reserved.</span>
+        <span>Student Result Management System · v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

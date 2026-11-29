@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instructor Dashboard · NIYD Result Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+      <span class="brand-text">NIYD<small>Result Portal</small></span>
+    </a>
+
+    <span class="side-label">Teaching</span>
+    <ul class="side-nav">
+      <li><a href="#" class="active" data-pane="pane-overview" data-title="Instructor Dashboard" data-subtitle="Your classes at a glance"><i class="bi bi-grid-1x2"></i> Overview</a></li>
+      <li><a href="#" data-pane="pane-marks" data-title="Enter Marks" data-subtitle="Record assessment scores for your classes"><i class="bi bi-pencil-square"></i> Enter Marks</a></li>
+      <li><a href="#" data-pane="pane-classes" data-title="My Classes" data-subtitle="Subjects and students assigned to you"><i class="bi bi-people"></i> My Classes</a></li>
+      <li><a href="#" data-pane="pane-reports" data-title="Student Reports" data-subtitle="Generate individual marksheets"><i class="bi bi-file-earmark-bar-graph"></i> Student Reports</a></li>
+      <li><a href="#" data-pane="pane-feedback" data-title="Feedback" data-subtitle="Share guidance with your students"><i class="bi bi-chat-square-text"></i> Feedback</a></li>
+    </ul>
+
+    <span class="side-label">Account</span>
+    <ul class="side-nav">
+      <li><a href="#" data-action="logout"><i class="bi bi-box-arrow-right"></i> Sign out</a></li>
+    </ul>
+
+    <div class="side-foot">
+      <strong>Academic office</strong>
+      Sun–Thu, 9:00 AM – 5:00 PM<br>
+      <a href="mailto:academic@niyd.edu.bd">academic@niyd.edu.bd</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="pageTitle">Instructor Dashboard</h1>
+        <p id="pageSubtitle">Your classes at a glance</p>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge-soft d-none d-md-inline-flex"><i class="bi bi-calendar3"></i> Fall 2026</span>
+        <div class="user-chip">
+          <span class="avatar-initials js-avatar">IN</span>
+          <div>
+            <div class="name js-user-name">Instructor</div>
+            <div class="role">Instructor · <span id="jsUserId">INS001</span></div>
+          </div>
+        </div>
+        <button class="icon-btn" data-action="logout" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Overview -->
+      <div class="pane" id="pane-overview">
+        <div class="welcome-card">
+          <div>
+            <h2>Welcome back, <span id="welcomeName">Instructor</span> 👋</h2>
+            <p>Here is what is happening across your classes this semester.</p>
+            <div class="welcome-chips">
+              <span class="chip"><i class="bi bi-person-badge"></i><span id="chipId">INS001</span></span>
+              <span class="chip"><i class="bi bi-building"></i><span id="chipDept">CSE</span></span>
+              <span class="chip"><i class="bi bi-award"></i><span id="chipDesignation">Faculty</span></span>
+            </div>
+          </div>
+          <div class="cgpa-orb">
+            <div class="value" id="classCountOrb">0</div>
+            <div class="label">Classes assigned</div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon indigo"><i class="bi bi-journal-bookmark"></i></div>
+              <div class="value" id="statSubjects">0</div>
+              <div class="label">Subjects taught</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon cyan"><i class="bi bi-people"></i></div>
+              <div class="value" id="statStudents">0</div>
+              <div class="label">Students in your classes</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon emerald"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="value" id="statAverage">0%</div>
+              <div class="label">Average class score</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon amber"><i class="bi bi-check2-square"></i></div>
+              <div class="value" id="statMarks">0</div>
+              <div class="label">Marks recorded</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-7">
+            <div class="panel h-100">
+              <div class="panel-head">
+                <div>
+                  <h3>Class average by subject</h3>
+                  <p>Mean weighted score across enrolled students</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-wrap"><canvas id="instructorSubjectChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel h-100">
+              <div class="panel-head">
+                <div>
+                  <h3>Grade distribution</h3>
+                  <p>All results in your classes</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-wrap"><canvas id="instructorGradeChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-7">
+            <div class="panel h-100">
+              <div class="panel-head">
+                <div>
+                  <h3>Recent feedback</h3>
+                  <p>Your latest notes to students</p>
+                </div>
+                <a href="#" class="btn btn-soft" data-pane="pane-feedback">Give feedback</a>
+              </div>
+              <div class="panel-body" id="recentFeedback"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel h-100">
+              <div class="panel-head">
+                <div>
+                  <h3>Quick actions</h3>
+                  <p>Common tasks for this week</p>
+                </div>
+              </div>
+              <div class="panel-body d-grid gap-2">
+                <button class="quick-link" data-pane="pane-marks">
+                  <span class="ql-icon"><i class="bi bi-pencil-square"></i></span>
+                  <span><span class="ql-title d-block">Enter assessment marks</span><span class="ql-sub">Record exam, quiz or assignment scores</span></span>
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="quick-link" data-pane="pane-reports">
+                  <span class="ql-icon" style="background:#ecfdf5;color:#059669"><i class="bi bi-file-earmark-text"></i></span>
+                  <span><span class="ql-title d-block">Generate a student report</span><span class="ql-sub">View and print an individual marksheet</span></span>
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="quick-link" data-pane="pane-classes">
+                  <span class="ql-icon" style="background:#fffbeb;color:#d97706"><i class="bi bi-people"></i></span>
+                  <span><span class="ql-title d-block">Review class performance</span><span class="ql-sub">Averages, pass rates and rankings</span></span>
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enter marks -->
+      <div class="pane" id="pane-marks" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Assessment marks entry</h3>
+              <p>Enter scores out of 100 — weightage is applied automatically</p>
+            </div>
+            <span class="badge-soft" id="marksWeightBadge"><i class="bi bi-percent"></i> Weight</span>
+          </div>
+          <div class="panel-body">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label class="form-label-sm" for="marksSubject">Subject</label>
+                <select class="form-select" id="marksSubject"></select>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label-sm" for="marksAssessment">Assessment</label>
+                <select class="form-select" id="marksAssessment"></select>
+              </div>
+              <div class="col-md-2 d-grid">
+                <button class="btn btn-brand" id="saveMarks"><i class="bi bi-cloud-check me-1"></i> Save</button>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 mb-2">
+              <p class="mb-0" style="font-size:.78rem;color:var(--srms-muted)" id="marksMeta">Select a subject to begin.</p>
+              <span class="pill pill-muted" id="marksCount">0 students</span>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-srms align-middle">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Attendance</th>
+                  <th>Score / 100</th>
+                  <th>Weighted total</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="marksBody"></tbody>
+            </table>
+          </div>
+          <div class="panel-body border-top">
+            <p class="form-hint mb-0"><i class="bi bi-info-circle me-1"></i>Leave a score blank if the assessment has not been graded yet. Changes are visible to students immediately after saving.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- My classes -->
+      <div class="pane" id="pane-classes" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>My classes</h3>
+              <p id="classesMeta">Subjects assigned to you this semester</p>
+            </div>
+            <span class="badge-soft" id="classesCount"><i class="bi bi-journal-bookmark"></i> 0 subjects</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-srms align-middle">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Subject</th>
+                  <th>Class</th>
+                  <th>Students</th>
+                  <th>Average</th>
+                  <th>Pass rate</th>
+                  <th class="text-end no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="classesBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="form-hint mt-3"><i class="bi bi-info-circle me-1"></i>Averages are weighted across all recorded assessments. Pass rate counts students with a grade above F.</p>
+      </div>
+
+      <!-- Student reports -->
+      <div class="pane" id="pane-reports" hidden>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Individual student report</h2>
+            <p class="mb-0 text-secondary" style="font-size:.82rem">Select a subject and student to generate a printable marksheet.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-ghost btn-sm" id="printReport" disabled><i class="bi bi-printer me-1"></i> Print</button>
+            <button class="btn btn-ghost btn-sm" id="exportReport" disabled><i class="bi bi-download me-1"></i> CSV</button>
+          </div>
+        </div>
+
+        <div class="panel no-print">
+          <div class="panel-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-sm" for="reportSubject">Subject</label>
+                <select class="form-select" id="reportSubject"></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-sm" for="reportStudent">Student</label>
+                <select class="form-select" id="reportStudent"></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="reportArea" class="mt-4">
+          <div class="panel">
+            <div class="empty-state">
+              <i class="bi bi-file-earmark-text"></i>
+              <p>Choose a subject and student to build the report.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="pane" id="pane-feedback" hidden>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Share feedback</h3>
+                  <p>Notes are visible to the selected student</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <form id="feedbackForm">
+                  <div class="mb-3">
+                    <label class="form-label-sm" for="feedbackSubject">Subject</label>
+                    <select class="form-select" id="feedbackSubject"></select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label-sm" for="feedbackStudent">Student</label>
+                    <select class="form-select" id="feedbackStudent"></select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label-sm" for="feedbackMessage">Message</label>
+                    <textarea class="form-control" id="feedbackMessage" rows="4" maxlength="400" placeholder="Share a specific observation, encouragement or next step…" required></textarea>
+                    <div class="form-hint"><span id="feedbackChars">0</span>/400 characters</div>
+                  </div>
+                  <button class="btn btn-brand w-100" type="submit"><i class="bi bi-send me-1"></i> Send feedback</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="panel h-100">
+              <div class="panel-head">
+                <div>
+                  <h3>Feedback history</h3>
+                  <p>Messages you have shared</p>
+                </div>
+                <span class="badge-soft"><i class="bi bi-chat-square-text"></i> <span id="feedbackCount">0</span></span>
+              </div>
+              <div class="panel-body" id="feedbackList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index:1090"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/instructor.js"></script>
+</body>
+</html>
